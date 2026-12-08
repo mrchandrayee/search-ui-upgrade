@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8fb">
+<meta name="description" content="Basic and premium interactive search UI with suggestions and recent searches.">
+<title>Search UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>SEARCH UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC SEARCH UI</h2>
+    <div class="basic-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="basicInput" type="search" placeholder="Search..." aria-label="Basic search">
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM SEARCH UI</h2>
+    <div class="search-widget" id="searchWidget">
+      <div class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="premiumInput" type="text" placeholder="Search anything..." autocomplete="off" aria-label="Premium search" aria-expanded="false" aria-controls="searchPanel">
+        <button class="clear-query" id="clearQuery" aria-label="Clear search" title="Clear search" hidden>×</button>
+        <button class="shortcut" id="shortcut" type="button" aria-label="Focus search"><span>Ctrl</span><kbd>K</kbd></button>
+      </div>
+      <div class="search-panel" id="searchPanel" hidden>
+        <div class="panel-section">
+          <div class="section-label">SUGGESTIONS</div>
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Search suggestions">
+            <li><button type="button" role="option" data-value="HTML"><span class="mini-search"></span>HTML</button></li>
+            <li><button type="button" role="option" data-value="Dashboard"><span class="mini-search"></span>Dashboard</button></li>
+            <li><button type="button" role="option" data-value="Search Bar"><span class="mini-search"></span>Search Bar</button></li>
+            <li><button type="button" role="option" data-value="Glassmorphism"><span class="mini-search"></span>Glassmorphism</button></li>
+          </ul>
+        </div>
+        <div class="recent-section">
+          <div class="recent-heading"><span class="section-label">RECENT SEARCHES</span><button id="clearRecent" type="button">Clear</button></div>
+          <div class="recent-list" id="recentList"></div>
+        </div>
+      </div>
+      <div class="search-feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="code-preview" aria-label="Source code preview">
+    <div class="code-window full">
+      <div class="window-head"><span class="traffic"><i></i><i></i><i></i></span><span>HTML</span></div>
+      <pre><code>&lt;div class="search-box"&gt;
+  &lt;input type="text" placeholder="Search anything..."&gt;
+  &lt;button class="shortcut"&gt;Ctrl + K&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="search-panel"&gt;
+  &lt;h4&gt;Suggestions&lt;/h4&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;Dashboard&lt;/li&gt;
+    &lt;li&gt;Search Bar&lt;/li&gt;
+    &lt;li&gt;Glassmorphism&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h4&gt;Recent Searches&lt;/h4&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><span class="traffic"><i></i><i></i><i></i></span><span>CSS</span></div>
+      <pre><code>.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px #0001;
+}
+.search-box:focus-within {
+  border-color: #55b9ef;
+  box-shadow: 0 0 0 3px #55b9ef22;
+}
+.search-panel {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #0002;
+}</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><span class="traffic"><i></i><i></i><i></i></span><span>JS</span></div>
+      <pre><code>input.addEventListener('input', () =&gt; {
+  panel.hidden = !input.value;
+});
+input.addEventListener('keydown', e =&gt; {
+  if (e.key === 'Enter') {
+    saveRecent(input.value);
+  }
+});
+document.addEventListener('keydown', e =&gt; {
+  if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key === 'k') {
+    e.preventDefault();
+    input.focus();
+  }
+});</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI UPGRADES</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
